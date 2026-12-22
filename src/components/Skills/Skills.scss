@@ -1,6 +1,22 @@
 @use "@/styles/variables" as v;
 @use "@/styles/mixins" as m;
 
+// Shows one cover (they start hidden) and places it inside its tile. `$x` is the distance from the layout's
+// anchor to the middle of the cover; every length is in tile units (`--u`), so
+// a composition keeps its shape at any size.
+@mixin cover($n, $x, $y, $size, $tilt, $z: 1) {
+  .skills__cover:nth-child(#{$n}) {
+    --x: #{$x};
+    --y: #{$y};
+    --size: #{$size};
+    display: grid;
+    z-index: $z;
+    transform: rotate($tilt);
+  }
+}
+
+// Spotify's "Browse all": one colored tile per category with its covers
+// spilling over the bottom edge.
 .skills {
   scroll-margin-top: 16px;
   padding: 24px 24px;
@@ -9,82 +25,269 @@
     padding: 24px 32px;
   }
 
-  // Categories stack full width so the chips wrap across the whole row —
-  // a 9-item group takes two lines instead of nine.
+  // The sidebar makes the viewport a poor guide to the room there is here.
   &__groups {
-    display: flex;
-    flex-direction: column;
-    gap: 24px;
+    container-type: inline-size;
     margin-top: 24px;
   }
 
-  &__category {
-    font-size: 0.75rem;
-    font-weight: 700;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--muted-foreground);
-  }
+  &__grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
 
-  &__list {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin-top: 12px;
-  }
-
-  &__chip {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    padding: 6px 14px 6px 8px;
-    border-radius: v.$radius-full;
-    background-color: var(--secondary);
-
-    // Tighter on phones so three chips share a row instead of two.
-    @include m.until(v.$bp-sm) {
-      gap: 6px;
-      padding: 5px 10px 5px 6px;
+    @container (min-width: 600px) {
+      gap: 20px;
     }
-    transition:
-      background-color 0.2s v.$ease,
-      transform 0.2s v.$ease;
+
+    @container (min-width: 900px) {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  &__tile {
+    --u: min(1px, 0.18cqi);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    padding: 12px;
+    overflow: hidden;
+    border-radius: v.$radius-lg;
+    background-color: var(--tile);
+
+    @container (min-width: 600px) {
+      display: block;
+      min-height: 216px;
+      padding: 18px 20px;
+    }
+
+    @container (min-width: 900px) {
+      --u: min(1.1px, 0.101cqi);
+    }
+
+    &:hover .skills__cover {
+      translate: 0 -6px;
+    }
+  }
+
+  &__category {
+    @include m.display-font;
+    // Shrinks on narrow phones so "Herramientas" always fits in its tile.
+    font-size: min(1.1875rem, 5.5cqi);
+    font-weight: 800;
+    line-height: 1.1;
+    color: #ffffff;
+
+    @container (min-width: 600px) {
+      font-size: 1.625rem;
+    }
+  }
+
+  &__names {
+    position: relative;
+    z-index: 5;
+    margin-top: 6px;
+    font-size: 0.8125rem;
+    font-weight: 500;
+    line-height: 1.5;
+    color: #ffffff;
+
+    @container (min-width: 600px) {
+      margin-top: 12px;
+      font-size: 0.875rem;
+    }
+  }
+
+  &__link {
+    border-radius: v.$radius-sm;
 
     &:hover {
-      background-color: rgba(255, 255, 255, 0.16);
-      transform: translateY(-1px);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
 
-      .skills__logo {
-        transform: scale(1.12);
+    &:focus-visible {
+      outline-color: #ffffff;
+    }
+  }
+
+  // On phones the covers sit above the text, in a box of their own that takes
+  // whatever height the row has left; `--y` counts from its middle.
+  &__covers {
+    --base: 50%;
+    position: relative;
+    flex: 1 0 auto;
+    order: -1;
+    min-height: calc(var(--box, 128) * var(--u));
+    margin: -12px -12px 8px;
+
+    @container (min-width: 600px) {
+      --base: 0%;
+      position: static;
+      min-height: 0;
+      margin: 0;
+    }
+  }
+
+  &__cover {
+    position: absolute;
+    bottom: calc(var(--base) + var(--y) * var(--u));
+    left: calc(var(--anchor) + (var(--x) - var(--size) / 2) * var(--u));
+    display: none;
+    place-items: center;
+    width: calc(var(--size) * var(--u));
+    aspect-ratio: 1 / 1;
+    border-radius: v.$radius-md;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+    transition: translate 0.3s v.$ease;
+
+    img {
+      width: 64%;
+      height: 64%;
+      object-fit: contain;
+    }
+  }
+
+  // Compositions ------------------------------------------------------------
+  // Each category lays its covers out its own way, so the wall doesn't read as
+  // the same tile five times.
+
+  &__tile--tools {
+    grid-column: span 2;
+  }
+
+  // Phones: covers above the text.
+  @container (max-width: 599.98px) {
+    // The same cover flow, tighter.
+    &__tile--languages {
+      --anchor: 50%;
+      @include cover(1, -40, -39, 78, 0deg, 2);
+      @include cover(2, 40, -39, 78, 0deg, 2);
+      @include cover(3, -101, -35, 70, 0deg, 1);
+      @include cover(4, 101, -35, 70, 0deg, 1);
+
+      .skills__cover:nth-child(3) {
+        transform: perspective(calc(200 * var(--u))) rotateY(38deg);
+      }
+
+      .skills__cover:nth-child(4) {
+        transform: perspective(calc(200 * var(--u))) rotateY(-38deg);
       }
     }
 
-    &:active {
-      transform: none;
+    // React up front, Next.js and Sass at its sides.
+    &__tile--frontend {
+      --anchor: 50%;
+      @include cover(1, -82, -22, 80, -9deg, 1);
+      @include cover(2, 2, -58, 100, 4deg, 2);
+      @include cover(3, 86, -28, 80, 10deg, 1);
+    }
+
+    // .NET in the middle, Node.js in front of it, the two databases smaller.
+    &__tile--backend {
+      --anchor: 50%;
+      --box: 170;
+      @include cover(1, 12, -44, 114, 5deg, 2);
+      @include cover(2, -80, -78, 88, -8deg, 3);
+      @include cover(3, 98, 8, 56, 10deg, 1);
+      @include cover(4, 98, -66, 56, -6deg, 3);
+    }
+
+    // Claude (9th) takes the place of Visual Studio 2022.
+    &__tile--tools {
+      @include cover(1, 0, -50, 97, -10deg, 1);
+      @include cover(2, 0, -38, 94, 7deg, 2);
+      @include cover(3, 0, -52, 97, -4deg, 1);
+      @include cover(9, 0, -37, 94, 10deg, 2);
+      @include cover(5, 0, -49, 97, -7deg, 1);
+
+      @each $n, $x in (1: 11%, 2: 30.5%, 3: 50%, 9: 69.5%, 5: 89%) {
+        .skills__cover:nth-child(#{$n}) {
+          --anchor: #{$x};
+        }
+      }
+    }
+
+    &__tile--ai {
+      --anchor: 50%;
+      @include cover(1, -85, -43, 76, 0deg, 1);
+      @include cover(2, 0, -26, 76, 0deg, 1);
+      @include cover(3, 85, -45, 76, 0deg, 1);
     }
   }
 
-  &__logo {
-    width: 22px;
-    height: 22px;
-    flex-shrink: 0;
-    object-fit: contain;
-    transition: transform 0.2s v.$ease;
+  // Wider: covers spilling over the bottom edge.
+  @container (min-width: 600px) {
+    // A cover flow: two up front, one turned away on each side.
+    &__tile--languages {
+      --anchor: 50%;
+      @include cover(1, -44, 8, 84, 0deg, 2);
+      @include cover(2, 44, 8, 84, 0deg, 2);
+      @include cover(3, -102, 14, 72, 0deg, 1);
+      @include cover(4, 102, 14, 72, 0deg, 1);
 
-    @include m.until(v.$bp-sm) {
-      width: 18px;
-      height: 18px;
+      .skills__cover:nth-child(3) {
+        transform: perspective(calc(200 * var(--u))) rotateY(38deg);
+      }
+
+      .skills__cover:nth-child(4) {
+        transform: perspective(calc(200 * var(--u))) rotateY(-38deg);
+      }
+    }
+
+    // All six in a zigzag from side to side.
+    &__tile--frontend {
+      --anchor: 50%;
+      @include cover(1, -105, 54, 56, -5deg, 1);
+      @include cover(2, -63, 4, 56, 4deg, 2);
+      @include cover(3, -21, 54, 56, -3deg, 1);
+      @include cover(4, 21, 4, 56, 3deg, 2);
+      @include cover(5, 63, 54, 56, -4deg, 1);
+      @include cover(6, 105, 4, 56, 5deg, 2);
+    }
+
+    // One big cover on the left and three loose ones floating next to it.
+    &__tile--backend {
+      --anchor: 0%;
+      @include cover(1, 62, -8, 104, 8deg, 1);
+      @include cover(2, 146, 54, 54, -10deg, 1);
+      @include cover(3, 154, -6, 60, 6deg, 2);
+      @include cover(4, 222, 12, 76, 10deg, 1);
+    }
+
+    // The wide one: covers tossed along the whole width.
+    &__tile--tools {
+      @include cover(1, 0, -8, 104, -12deg, 1);
+      @include cover(2, 0, 20, 88, 8deg, 2);
+      @include cover(3, 0, -14, 108, -4deg, 1);
+      @include cover(4, 0, 22, 90, 12deg, 2);
+      @include cover(5, 0, -6, 102, -8deg, 1);
+
+      @for $i from 1 through 5 {
+        .skills__cover:nth-child(#{$i}) {
+          --anchor: #{11% + ($i - 1) * 19.5%};
+        }
+      }
+    }
+
+    // Upright and centered, at uneven heights like the bars of an equalizer.
+    &__tile--ai {
+      --anchor: 50%;
+      @include cover(1, -86, 6, 78, 0deg, 1);
+      @include cover(2, 0, 32, 78, 0deg, 1);
+      @include cover(3, 86, 0, 78, 0deg, 1);
     }
   }
 
-  &__name {
-    font-size: 0.8125rem;
-    font-weight: 500;
-    white-space: nowrap;
-    color: var(--foreground);
+  // Two columns: the wide tile goes in the middle so no row is left half empty.
+  @container (max-width: 899.98px) {
+    &__tile--languages,
+    &__tile--frontend {
+      order: -2;
+    }
 
-    @include m.until(v.$bp-sm) {
-      font-size: 0.75rem;
+    &__tile--tools {
+      order: -1;
     }
   }
 }

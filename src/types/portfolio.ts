@@ -55,10 +55,23 @@ export interface Skill {
   /** Optional qualifier rendered in parentheses, e.g. "(learning)". */
   note?: Localized;
   logo: string;
+  /** Background behind the logo when it's shown as a cover. */
+  cover: string;
   link: string;
 }
 
+/** Also picks how the covers are laid out in the tile (see Skills.scss). */
+export type SkillGroupId =
+  | "languages"
+  | "frontend"
+  | "backend"
+  | "tools"
+  | "ai";
+
 export interface SkillGroup {
+  id: SkillGroupId;
+  /** Tile background. Dark enough for white text on top. */
+  color: string;
   category: Localized;
   items: Skill[];
 }
