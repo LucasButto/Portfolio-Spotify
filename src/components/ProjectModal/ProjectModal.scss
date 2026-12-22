@@ -1,34 +1,121 @@
 @use "@/styles/variables" as v;
 @use "@/styles/mixins" as m;
 
+// Phones get a full-width bottom sheet; from tablet up, a centered card. Both
+// slide up from below on the way in and back down on the way out.
 .project-modal {
+  // Where the panel waits while closed.
+  --sheet-from: 100%;
   position: fixed;
   inset: 0;
-  z-index: 100;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 16px;
-  background-color: rgba(0, 0, 0, 0.7);
-  backdrop-filter: blur(4px);
-  animation: fade-in 0.2s v.$ease;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  overflow: visible;
+
+  &[open] {
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+  }
+
+  &::backdrop {
+    background-color: rgba(0, 0, 0, 0.7);
+    backdrop-filter: blur(4px);
+    opacity: 0;
+    transition: opacity 0.32s ease-in;
+  }
+
+  &[data-shown]::backdrop {
+    opacity: 1;
+    transition: opacity 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  @include m.from(v.$bp-md) {
+    --sheet-from: 70svh;
+    padding: 16px;
+
+    &[open] {
+      align-items: center;
+    }
+  }
 
   &__panel {
     position: relative;
-    width: min(880px, 100%);
-    max-height: min(88vh, 900px);
-    overflow-y: auto;
-    padding: 32px 24px;
-    border-radius: v.$radius-xl;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    max-height: 90svh;
+    overflow: hidden;
+    border-radius: 24px 24px 0 0;
     background:
       linear-gradient(
         180deg,
-        color-mix(in srgb, var(--accent) 45%, transparent) 0%,
+        color-mix(in srgb, var(--accent) 38%, transparent) 0%,
         var(--card) 45%
       ),
       var(--card);
-    box-shadow: var(--shadow-lg);
-    animation: fade-in-up 0.25s v.$ease;
+    // Extends the card below the screen so no gap shows while it settles.
+    box-shadow: 0 50vh 0 0 var(--card);
+    transform: translateY(var(--sheet-from));
+    transition: transform 0.32s cubic-bezier(0.55, 0, 0.8, 0.25);
+    will-change: transform;
+
+    .project-modal[data-shown] & {
+      transform: none;
+      transition: transform 0.52s cubic-bezier(0.32, 0.72, 0, 1);
+    }
+
+    @include m.from(v.$bp-md) {
+      width: min(880px, 100%);
+      max-height: min(85svh, 900px);
+      border-radius: v.$radius-xl;
+      box-shadow: var(--shadow-lg);
+    }
+  }
+
+  &__handle {
+    flex-shrink: 0;
+    width: 36px;
+    height: 4px;
+    border-radius: v.$radius-full;
+    background-color: var(--foreground);
+    // Floats over the cover, so it needs its own contrast on light images.
+    position: absolute;
+    z-index: 1;
+    top: 10px;
+    left: calc(50% - 18px);
+    opacity: 0.85;
+    box-shadow:
+      0 0 0 1px rgba(0, 0, 0, 0.3),
+      0 0 8px rgba(0, 0, 0, 0.7);
+
+    @include m.from(v.$bp-md) {
+      display: none;
+    }
+  }
+
+  &__scroll {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 0 24px calc(32px + env(safe-area-inset-bottom));
+
+    // A scrollbar would cut a strip off the full-width cover.
+    @include m.until(v.$bp-md) {
+      &.custom-scroll {
+        scrollbar-width: none;
+
+        &::-webkit-scrollbar {
+          display: none;
+        }
+      }
+    }
 
     @include m.from(v.$bp-md) {
       padding: 40px;
@@ -38,7 +125,8 @@
   &__close {
     @include m.reset-button;
     position: absolute;
-    top: 16px;
+    z-index: 1;
+    top: 20px;
     right: 16px;
     display: inline-flex;
     align-items: center;
@@ -56,26 +144,53 @@
       background-color: rgba(0, 0, 0, 0.7);
       transform: scale(1.06);
     }
+
+    @include m.from(v.$bp-md) {
+      top: 16px;
+      right: 16px;
+    }
   }
 
   &__header {
     display: flex;
     flex-direction: column;
-    gap: 24px;
 
     @include m.from(v.$bp-md) {
       flex-direction: row;
       align-items: flex-end;
+      gap: 24px;
     }
   }
 
   &__cover {
-    width: 100%;
-    max-width: 220px;
-    aspect-ratio: 1 / 1;
     object-fit: cover;
-    border-radius: v.$radius-md;
-    box-shadow: var(--shadow-lg);
+
+    // Phones: edge to edge, out past the scroll area's side padding.
+    @include m.until(v.$bp-md) {
+      flex-shrink: 0;
+      width: calc(100% + 48px);
+      max-width: none;
+      margin: 0 -24px;
+      aspect-ratio: 4 / 3;
+      // Same shape as the hero: the photo dissolves into the background and
+      // the title sits on its faded lower edge.
+      $fade: linear-gradient(
+        180deg,
+        #000 40%,
+        rgba(0, 0, 0, 0.35) 76%,
+        transparent 96%
+      );
+      -webkit-mask-image: $fade;
+      mask-image: $fade;
+    }
+
+    @include m.from(v.$bp-md) {
+      width: 100%;
+      max-width: 220px;
+      aspect-ratio: 1 / 1;
+      border-radius: v.$radius-md;
+      box-shadow: var(--shadow-lg);
+    }
   }
 
   &__intro {
@@ -83,6 +198,13 @@
     flex-direction: column;
     gap: 8px;
     min-width: 0;
+
+    @include m.until(v.$bp-md) {
+      // Pulled up over the faded part of the cover.
+      position: relative;
+      margin-top: -48px;
+      text-shadow: 0 1px 8px rgba(0, 0, 0, 0.8);
+    }
   }
 
   &__eyebrow {
@@ -101,9 +223,10 @@
     color: var(--foreground);
   }
 
+  // Lighter than the rest of the secondary text: it sits on the accent color.
   &__subtitle {
     font-size: 0.9375rem;
-    color: var(--muted-foreground);
+    color: rgba(255, 255, 255, 0.8);
   }
 
   &__links {
@@ -111,6 +234,7 @@
     flex-wrap: wrap;
     gap: 12px;
     margin-top: 12px;
+    text-shadow: none;
   }
 
   &__description {
@@ -146,14 +270,22 @@
     gap: 8px;
     padding: 6px 14px;
     border-radius: v.$radius-full;
-    background-color: var(--secondary);
+    background-color: var(--elevated-hover);
     color: var(--foreground);
     font-size: 0.8125rem;
   }
 
   &__skill-index {
-    color: var(--primary);
+    color: var(--primary-hover);
     font-weight: 700;
     font-variant-numeric: tabular-nums;
+  }
+}
+
+// The global reduced-motion rule doesn't reach ::backdrop.
+@media (prefers-reduced-motion: reduce) {
+  .project-modal::backdrop,
+  .project-modal[data-shown]::backdrop {
+    transition: none;
   }
 }

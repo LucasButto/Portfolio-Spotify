@@ -71,7 +71,11 @@ export const PlayerProvider = ({ children }: PlayerProviderProps) => {
     [playProject],
   );
 
-  const closeDetail = useCallback(() => setDetailProject(null), []);
+  // Opening the details plays the project, so closing them pauses it.
+  const closeDetail = useCallback(() => {
+    setDetailProject(null);
+    setIsPlaying(false);
+  }, []);
 
   const value = useMemo<PlayerContextValue>(
     () => ({
