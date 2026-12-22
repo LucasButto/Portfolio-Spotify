@@ -58,9 +58,8 @@ const en = {
     title: "Projects",
     hint: "My greatest hits",
     openDetails: (name: string) => `Open details of ${name}`,
-    play: (name: string) => `Play ${name}`,
+    playAndOpen: (name: string) => `Play ${name} and open its details`,
     pause: (name: string) => `Pause ${name}`,
-    showMore: "Show more",
   },
   education: {
     title: "Education",
@@ -155,9 +154,9 @@ const es: Copy = {
     title: "Proyectos",
     hint: "Mis grandes éxitos",
     openDetails: (name: string) => `Ver detalles de ${name}`,
-    play: (name: string) => `Reproducir ${name}`,
+    playAndOpen: (name: string) =>
+      `Reproducir ${name} y ver sus detalles`,
     pause: (name: string) => `Pausar ${name}`,
-    showMore: "Ver más",
   },
   education: {
     title: "Educación",

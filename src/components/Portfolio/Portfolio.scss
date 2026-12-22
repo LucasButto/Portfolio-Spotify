@@ -33,6 +33,8 @@
     min-height: 0;
     overflow-y: auto;
     overflow-x: hidden;
+    // Lets a section measure the whole panel (100cqi) to paint edge to edge.
+    container-type: inline-size;
   }
 
   &__sections {

@@ -44,6 +44,16 @@
   overflow: hidden;
 }
 
+// Color for the glow behind a cover: the hue of `$color`, but never so light
+// that the white text around it gets lost.
+@mixin glow-tint($property, $color) {
+  #{$property}: color-mix(in srgb, #{$color} 45%, #121212);
+
+  @supports (color: oklch(from red l c h)) {
+    #{$property}: #{"oklch(from #{$color} min(l, 0.4) min(c, 0.16) h)"};
+  }
+}
+
 @mixin focus-ring {
   outline: 2px solid var(--ring);
   outline-offset: 2px;

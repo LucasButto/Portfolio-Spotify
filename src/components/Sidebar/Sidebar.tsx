@@ -7,7 +7,7 @@ import { useI18n } from "@/hooks/useI18n";
 import { usePlayer } from "@/hooks/usePlayer";
 import type { SectionId } from "@/types/portfolio";
 import { navIconMap } from "@/utils/navIcons";
-import { projectName } from "@/utils/project";
+import { projectCover, projectName } from "@/utils/project";
 import "./Sidebar.scss";
 
 export interface SidebarProps {
@@ -74,7 +74,7 @@ const Sidebar = ({ activeId, onNavigate }: SidebarProps) => {
                 }}
               >
                 <img
-                  src={project.image}
+                  src={projectCover(project)}
                   alt=""
                   loading="lazy"
                   style={{ objectPosition: project.alignImage ?? "center" }}
