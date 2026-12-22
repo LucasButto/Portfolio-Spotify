@@ -107,6 +107,34 @@ export const projects: Project[] = [
     },
   },
   {
+    id: "rydeme",
+    name: "RydeMe",
+    subtitle: {
+      en: "Multi-stop route planner",
+      es: "Planificador de viajes",
+    },
+    accent: "#ff5c93",
+    image: "/projects/rydeme.webp",
+    alignImage: "left",
+    skills: [
+      "React.js",
+      "TypeScript",
+      "MapLibre GL JS",
+      "Tailwind CSS",
+      "Vite",
+      "Firebase",
+      "OpenRouteService API",
+      "Vitest",
+      "Playwright",
+    ],
+    github: "https://github.com/LucasButto/RydeMe",
+    link: "https://rydeme.vercel.app/",
+    description: {
+      en: "Mobile-first web app that works out the best order to visit up to 8 stops, by distance or by time. It compares every possible order using real street routes, shows the 3 best options on an interactive map and opens the trip in Google Maps, Waze, Uber, DiDi or Cabify. Built with React 19, TypeScript and MapLibre, with the optimizer running in a Web Worker and Vercel Functions that keep the routing API key off the client. Includes address, street corner and voice search, Google sign-in with Firestore, light and dark themes, and an installable PWA, with unit and end-to-end tests.",
+      es: "Aplicación web mobile-first que calcula el mejor orden para recorrer hasta 8 paradas, por distancia o por tiempo. Compara todos los órdenes posibles con recorridos reales por calle, muestra las 3 mejores opciones en un mapa interactivo y abre el viaje en Google Maps, Waze, Uber, DiDi o Cabify. Construida con React 19, TypeScript y MapLibre, con el optimizador corriendo en un Web Worker y Vercel Functions que evitan exponer la clave del servicio de rutas. Incluye búsqueda por dirección, por esquina y por voz, inicio de sesión con Google y Firestore, tema claro y oscuro y PWA instalable, con tests unitarios y end-to-end.",
+    },
+  },
+  {
     id: "amecom",
     name: "AMECOM Internet",
     subtitle: {
