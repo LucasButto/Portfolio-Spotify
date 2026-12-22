@@ -20,6 +20,23 @@ export const projects: Project[] = [
     },
   },
   {
+    id: "prosperisrl",
+    name: "Prosperi SRL",
+    subtitle: {
+      en: "Construction company website",
+      es: "Sitio web de constructora",
+    },
+    accent: "#cf9169",
+    image: "/projects/Proj16.png",
+    alignImage: "left",
+    skills: ["React.js", "TypeScript", "SASS"],
+    link: "https://prosperisrl.com/",
+    description: {
+      en: "Development of a portfolio website for Prosperi, a high-standard residential and commercial construction company based in Rosario, Argentina. Built with React, TypeScript and Vite, featuring an editorial dark theme with serif/sans typography, a filterable project gallery organized by trade category (Albañilería, Pintura, Revestimientos, Trabajos de Altura), and on-demand image optimization via Netlify's image CDN. Includes a philosophy section, a spam-protected contact form, and Instagram integration, fully responsive and deployed on Netlify.",
+      es: "Desarrollo de un sitio web institucional para Prosperi, una empresa de construcción residencial y comercial de alto estándar con base en Rosario, Argentina. Construido con React, TypeScript y Vite, con un tema oscuro editorial y tipografía serif/sans, una galería de proyectos filtrable organizada por rubro (Albañilería, Pintura, Revestimientos, Trabajos de Altura) y optimización de imágenes on-demand mediante el CDN de imágenes de Netlify. Incluye una sección de filosofía, un formulario de contacto protegido contra spam e integración con Instagram, totalmente responsive y desplegado en Netlify.",
+    },
+  },
+  {
     id: "pau",
     name: "PLANTATE · PAU",
     subtitle: {
@@ -45,45 +62,24 @@ export const projects: Project[] = [
     },
   },
   {
-    id: "prosperisrl",
-    name: "Prosperi SRL",
+    id: "peisino",
+    name: "Architect Julian Peisino Portfolio",
+    nameLabel: {
+      en: "Architect Julián Peisino Portfolio",
+      es: "Portfolio del arquitecto Julián Peisino",
+    },
     subtitle: {
-      en: "Construction company website",
-      es: "Sitio web de constructora",
+      en: "Architecture portfolio",
+      es: "Portfolio de arquitectura",
     },
-    accent: "#cf9169",
-    image: "/projects/Proj16.png",
+    accent: "#7FD5FD",
+    image: "/projects/proj11.jpg",
     alignImage: "left",
-    skills: ["React.js", "TypeScript", "SASS"],
-    link: "https://prosperisrl.com/",
+    skills: ["Next.js", "React.js", "HTML", "CSS", "JavaScript", "Firebase"],
+    link: "https://Peisino.com.ar/",
     description: {
-      en: "Development of a portfolio website for Prosperi, a high-standard residential and commercial construction company based in Rosario, Argentina. Built with React, TypeScript and Vite, featuring an editorial dark theme with serif/sans typography, a filterable project gallery organized by trade category (Albañilería, Pintura, Revestimientos, Trabajos de Altura), and on-demand image optimization via Netlify's image CDN. Includes a philosophy section, a spam-protected contact form, and Instagram integration, fully responsive and deployed on Netlify.",
-      es: "Desarrollo de un sitio web institucional para Prosperi, una empresa de construcción residencial y comercial de alto estándar con base en Rosario, Argentina. Construido con React, TypeScript y Vite, con un tema oscuro editorial y tipografía serif/sans, una galería de proyectos filtrable organizada por rubro (Albañilería, Pintura, Revestimientos, Trabajos de Altura) y optimización de imágenes on-demand mediante el CDN de imágenes de Netlify. Incluye una sección de filosofía, un formulario de contacto protegido contra spam e integración con Instagram, totalmente responsive y desplegado en Netlify.",
-    },
-  },
-  {
-    id: "flowly",
-    name: "Flowly",
-    subtitle: {
-      en: "All-in-one productivity app",
-      es: "App de productividad todo en uno",
-    },
-    accent: "#6366F1",
-    image: "/projects/proj15.jpg",
-    alignImage: "left",
-    skills: [
-      "Next.js",
-      "React.js",
-      "TypeScript",
-      "SASS",
-      "Firebase",
-      "Google Calendar API",
-    ],
-    github: "https://github.com/LucasButto/Flowly",
-    link: "https://flowly-habits.vercel.app/",
-    description: {
-      en: "Development of an all-in-one productivity web app to organize habits, routines, tasks, and events, built with Next.js 16, React 19, and TypeScript. Features Google authentication and Firestore persistence, a routines tracker with streaks and daily/weekly/monthly/yearly statistics, a to-do system with lists, subtasks, drag & drop, and favorites, and a full calendar with day/week/month/year views, recurring events (yearly and business-day rules), conflict detection, reminders, and two-way Google Calendar sync. Also includes a Pomodoro timer with custom named presets, light/dark theming via CSS variables, an installable PWA, skeleton loaders, and a fully responsive, internationalized interface.",
-      es: "Desarrollo de una aplicación web de productividad todo en uno para organizar hábitos, rutinas, tareas y eventos, construida con Next.js 16, React 19 y TypeScript. Incluye autenticación con Google y persistencia en Firestore, un tracker de rutinas con rachas y estadísticas diarias/semanales/mensuales/anuales, un sistema de tareas con listas, subtareas, drag & drop y favoritos, y un calendario completo con vistas de día/semana/mes/año, eventos recurrentes (reglas anuales y de días hábiles), detección de conflictos, recordatorios y sincronización bidireccional con Google Calendar. También incluye un temporizador Pomodoro con presets personalizados, tema claro/oscuro mediante variables CSS, PWA instalable, skeleton loaders y una interfaz totalmente responsive e internacionalizada.",
+      en: "Development of a website for architect Julián Peisino using Next.js for the frontend and Firebase for backend data management. The platform showcases architectural projects dynamically and optimally, ensuring smooth navigation and an intuitive user experience.",
+      es: "Desarrollo de un sitio web para el arquitecto Julián Peisino usando Next.js en el frontend y Firebase para la gestión de datos en el backend. La plataforma muestra los proyectos de arquitectura de forma dinámica y optimizada, garantizando una navegación fluida y una experiencia de usuario intuitiva.",
     },
   },
   {
@@ -111,23 +107,6 @@ export const projects: Project[] = [
     },
   },
   {
-    id: "peisino",
-    name: "Architect Julian Peisino Portfolio",
-    subtitle: {
-      en: "Architecture portfolio",
-      es: "Portfolio de arquitectura",
-    },
-    accent: "#7FD5FD",
-    image: "/projects/proj11.jpg",
-    alignImage: "left",
-    skills: ["Next.js", "React.js", "HTML", "CSS", "JavaScript", "Firebase"],
-    link: "https://Peisino.com.ar/",
-    description: {
-      en: "Development of a website for architect Julián Peisino using Next.js for the frontend and Firebase for backend data management. The platform showcases architectural projects dynamically and optimally, ensuring smooth navigation and an intuitive user experience.",
-      es: "Desarrollo de un sitio web para el arquitecto Julián Peisino usando Next.js en el frontend y Firebase para la gestión de datos en el backend. La plataforma muestra los proyectos de arquitectura de forma dinámica y optimizada, garantizando una navegación fluida y una experiencia de usuario intuitiva.",
-    },
-  },
-  {
     id: "amecom",
     name: "AMECOM Internet",
     subtitle: {
@@ -141,6 +120,31 @@ export const projects: Project[] = [
     description: {
       en: "Web optimization project for AMECOM Internet, an ISP serving rural and industrial zones in Argentina. Work included Google Ads pixel installation and conversion tracking setup via Insert Headers and Footers, replacement of a third-party chatbot with a direct WhatsApp contact button, content reorganization using Elementor's Theme Builder and structure panel, and configuration of WhatsApp inquiry buttons per service plan using JetEngine dynamic templates. All interactions are tracked as conversion events in Google Ads.",
       es: "Proyecto de optimización web para AMECOM Internet, un ISP que brinda servicio en zonas rurales e industriales de Argentina. El trabajo incluyó la instalación del píxel de Google Ads y la configuración del seguimiento de conversiones mediante Insert Headers and Footers, el reemplazo de un chatbot de terceros por un botón de contacto directo por WhatsApp, la reorganización del contenido con el Theme Builder y el panel de estructura de Elementor, y la configuración de botones de consulta por WhatsApp para cada plan de servicio usando plantillas dinámicas de JetEngine. Todas las interacciones se registran como eventos de conversión en Google Ads.",
+    },
+  },
+  {
+    id: "flowly",
+    name: "Flowly",
+    subtitle: {
+      en: "All-in-one productivity app",
+      es: "App de productividad todo en uno",
+    },
+    accent: "#6366F1",
+    image: "/projects/proj15.jpg",
+    alignImage: "left",
+    skills: [
+      "Next.js",
+      "React.js",
+      "TypeScript",
+      "SASS",
+      "Firebase",
+      "Google Calendar API",
+    ],
+    github: "https://github.com/LucasButto/Flowly",
+    link: "https://flowly-habits.vercel.app/",
+    description: {
+      en: "Development of an all-in-one productivity web app to organize habits, routines, tasks, and events, built with Next.js 16, React 19, and TypeScript. Features Google authentication and Firestore persistence, a routines tracker with streaks and daily/weekly/monthly/yearly statistics, a to-do system with lists, subtasks, drag & drop, and favorites, and a full calendar with day/week/month/year views, recurring events (yearly and business-day rules), conflict detection, reminders, and two-way Google Calendar sync. Also includes a Pomodoro timer with custom named presets, light/dark theming via CSS variables, an installable PWA, skeleton loaders, and a fully responsive, internationalized interface.",
+      es: "Desarrollo de una aplicación web de productividad todo en uno para organizar hábitos, rutinas, tareas y eventos, construida con Next.js 16, React 19 y TypeScript. Incluye autenticación con Google y persistencia en Firestore, un tracker de rutinas con rachas y estadísticas diarias/semanales/mensuales/anuales, un sistema de tareas con listas, subtareas, drag & drop y favoritos, y un calendario completo con vistas de día/semana/mes/año, eventos recurrentes (reglas anuales y de días hábiles), detección de conflictos, recordatorios y sincronización bidireccional con Google Calendar. También incluye un temporizador Pomodoro con presets personalizados, tema claro/oscuro mediante variables CSS, PWA instalable, skeleton loaders y una interfaz totalmente responsive e internacionalizada.",
     },
   },
   {
@@ -221,24 +225,24 @@ export const projects: Project[] = [
   //     es: "Este es un juego desarrollado en React donde tenés que adivinar el nombre de un Pokémon a partir de su silueta. El proyecto incluye una configuración personalizada donde podés elegir las regiones con las que querés jugar y guarda tu mejor puntaje en localstorage.",
   //   },
   // },
-  {
-    id: "store-management",
-    name: "Store-Management",
-    subtitle: {
-      en: "Stock control system",
-      es: "Sistema de control de stock",
-    },
-    accent: "#0c98c7",
-    image: "/projects/proj1.jpg",
-    alignImage: "left",
-    skills: ["React.js", "HTML", "CSS", "JavaScript", "Bootstrap", "Firebase"],
-    github: "https://github.com/LucasButto/store-management",
-    link: "https://store-management-ar.netlify.app/",
-    description: {
-      en: "This project is a stock control system that uses React for the frontend and Firebase for the backend. With it, you can keep a record of your products and their available quantities easily and quickly.",
-      es: "Este proyecto es un sistema de control de stock que usa React en el frontend y Firebase en el backend. Con él podés llevar un registro de tus productos y sus cantidades disponibles de forma fácil y rápida.",
-    },
-  },
+  // {
+  //   id: "store-management",
+  //   name: "Store-Management",
+  //   subtitle: {
+  //     en: "Stock control system",
+  //     es: "Sistema de control de stock",
+  //   },
+  //   accent: "#0c98c7",
+  //   image: "/projects/proj1.jpg",
+  //   alignImage: "left",
+  //   skills: ["React.js", "HTML", "CSS", "JavaScript", "Bootstrap", "Firebase"],
+  //   github: "https://github.com/LucasButto/store-management",
+  //   link: "https://store-management-ar.netlify.app/",
+  //   description: {
+  //     en: "This project is a stock control system that uses React for the frontend and Firebase for the backend. With it, you can keep a record of your products and their available quantities easily and quickly.",
+  //     es: "Este proyecto es un sistema de control de stock que usa React en el frontend y Firebase en el backend. Con él podés llevar un registro de tus productos y sus cantidades disponibles de forma fácil y rápida.",
+  //   },
+  // },
   {
     id: "pomodoro",
     name: "Pomodoro Timer",
