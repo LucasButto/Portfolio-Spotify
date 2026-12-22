@@ -35,6 +35,15 @@
     transition: opacity 0.3s v.$ease;
   }
 
+  // Over the photo of the hero the switcher needs a darker ground.
+  &:not(&--scrolled) .lang-switcher {
+    background-color: rgba(0, 0, 0, 0.6);
+
+    &__label:not(.lang-switcher__label--active) {
+      color: var(--foreground);
+    }
+  }
+
   // Mobile-only: from bp-md up the switcher lives in the sidebar instead,
   // next to the brand title.
   &__lang {

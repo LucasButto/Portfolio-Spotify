@@ -6,13 +6,13 @@ import PauseRoundedIcon from "@mui/icons-material/PauseRounded";
 import PlayArrowRoundedIcon from "@mui/icons-material/PlayArrowRounded";
 import VerifiedIcon from "@mui/icons-material/Verified";
 import type { SvgIconComponent } from "@mui/icons-material";
+import { useState } from "react";
 
 import SocialButton from "@/components/SocialButton/SocialButton";
-import { careerStart, profile, shippedProjects, totalSkills } from "@/data";
+import { profile, shippedProjects, totalSkills } from "@/data";
 import { useI18n } from "@/hooks/useI18n";
 import { usePlayer } from "@/hooks/usePlayer";
 import type { SocialIcon } from "@/types/portfolio";
-import { yearsSince } from "@/utils/date";
 import { projectName } from "@/utils/project";
 import "./Hero.scss";
 
@@ -24,57 +24,57 @@ const socialIcons: Record<SocialIcon, SvgIconComponent> = {
 };
 
 const Hero = () => {
-  const { currentProject, isPlaying, playProject, togglePlay } = usePlayer();
+  const { currentProject, currentJob, isPlaying, togglePlay } = usePlayer();
   const { copy, tr, locale } = useI18n();
+  // Narrow panels fold it; everywhere else there's room for the whole text.
+  const [isBioOpen, setIsBioOpen] = useState(false);
 
-  const featured = shippedProjects[0];
-  /** Falls back to the featured project so the line keeps its height while idle. */
-  const track = currentProject ?? featured;
-
-  const handlePlay = () => {
-    if (currentProject) {
-      togglePlay();
-      return;
-    }
-    playProject(featured);
-  };
+  // Falls back to the latest project so the line keeps its height while idle.
+  const nowPlaying = currentJob
+    ? `${tr(currentJob.role)}, ${currentJob.company}`
+    : projectName(currentProject ?? shippedProjects[0], locale);
 
   return (
     <section className="hero" id="home" aria-label={copy.hero.label}>
       <div className="hero__banner">
-        {/* Mobile-only full-bleed photo, Spotify artist-page style. */}
-        <div
+        <img
           className="hero__photo"
-          role="img"
-          aria-label={copy.hero.photoOf(profile.name)}
-          style={{ backgroundImage: `url(${profile.banner})` }}
+          src={profile.banner}
+          alt={copy.hero.photoOf(profile.name)}
         />
-        <div className="hero__backdrop" aria-hidden="true" />
-        <div className="hero__content">
-          <div
-            className="hero__avatar"
-            role="img"
-            aria-label={copy.hero.photoOf(profile.name)}
-            style={{ backgroundImage: `url(${profile.avatar})` }}
-          />
 
-          <div className="hero__text">
-            {profile.verified && (
-              <p className="hero__verified">
-                <VerifiedIcon aria-hidden="true" />
-                {copy.hero.verified}
-              </p>
-            )}
+        {profile.verified && (
+          <p className="hero__verified">
+            <VerifiedIcon aria-hidden="true" />
+            {copy.hero.verified}
+          </p>
+        )}
 
-            <h1 className="hero__name">{profile.name}</h1>
+        {/* The role is part of the h1, it's what people search for. */}
+        <h1>
+          <span className="hero__name">{profile.name}</span>{" "}
+          <span className="hero__role">{tr(profile.role)}</span>
+        </h1>
+        <p className="hero__meta">
+          {copy.hero.meta(shippedProjects.length, totalSkills)}
+        </p>
+      </div>
 
-            <p className="hero__meta">
-              {tr(profile.role)} ·{" "}
-              {copy.hero.meta(shippedProjects.length, totalSkills)} ·{" "}
-              {copy.hero.experience(yearsSince(careerStart))}
-            </p>
-          </div>
+      <div className={`hero__bio${isBioOpen ? " hero__bio--open" : ""}`}>
+        <div className="hero__paragraphs" id="hero-bio">
+          {tr(profile.bio).map((paragraph) => (
+            <p key={paragraph}>{paragraph}</p>
+          ))}
         </div>
+        <button
+          type="button"
+          className="hero__more"
+          onClick={() => setIsBioOpen((isOpen) => !isOpen)}
+          aria-expanded={isBioOpen}
+          aria-controls="hero-bio"
+        >
+          {isBioOpen ? copy.hero.readLess : copy.hero.readMore}
+        </button>
       </div>
 
       <div className="hero__actions">
@@ -82,7 +82,7 @@ const Hero = () => {
           <button
             type="button"
             className="hero__play"
-            onClick={handlePlay}
+            onClick={togglePlay}
             aria-label={
               isPlaying ? copy.hero.pauseCurrent : copy.hero.playLatest
             }
@@ -123,7 +123,7 @@ const Hero = () => {
           }`}
           aria-hidden={!isPlaying}
         >
-          {copy.hero.nowPlaying} · {projectName(track, locale)}
+          {copy.hero.nowPlaying} · {nowPlaying}
         </span>
       </div>
     </section>

@@ -89,7 +89,3 @@ export const formatDuration = (
   if (rest === 0) return `${years} ${yearLabel}`;
   return `${years} ${yearLabel} ${rest} ${monthLabel}`;
 };
-
-/** Full years of professional experience, floored (`2`, `3`…). */
-export const yearsSince = (start: string): number =>
-  Math.floor(monthsBetween(start, null) / 12);

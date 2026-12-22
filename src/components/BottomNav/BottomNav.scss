@@ -3,7 +3,7 @@
 
 .bottom-nav {
   display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   align-items: stretch;
   flex-shrink: 0;
   padding: 6px 0 max(6px, env(safe-area-inset-bottom));
@@ -41,7 +41,7 @@
   }
 
   &__label {
-    // Six labels have to share a phone width, so the type is deliberately
+    // Five labels have to share a phone width, so the type is deliberately
     // small and clamped rather than truncated.
     max-width: 100%;
     overflow: hidden;

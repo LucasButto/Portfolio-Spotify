@@ -6,8 +6,7 @@ scrollable content stage and a player bar that "plays" the projects.
 
 ## Sections
 
-- **Home:** artist-style header with the profile, links and resume.
-- **About:** summary and quick stats (experience, projects, technologies).
+- **Home:** artist-style header with the photo, a short bio, links and resume.
 - **Skills:** technologies grouped by category, each one linking to its docs.
 - **Experience:** work history rendered as a track list, with computed durations.
 - **Projects:** grid of covers; clicking a card opens the project detail modal

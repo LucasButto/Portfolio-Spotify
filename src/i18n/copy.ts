@@ -23,15 +23,12 @@ const en = {
     photoOf: (name: string) => `Photo of ${name}`,
     meta: (projects: number, technologies: number) =>
       `${projects} projects · ${technologies} technologies`,
-    experience: (years: number) =>
-      `${years} ${years === 1 ? "year" : "years"} of experience`,
+    readMore: "Read more",
+    readLess: "Read less",
     playLatest: "Play my latest project",
     pauseCurrent: "Pause the current project",
     pause: "Pause",
     nowPlaying: "Now playing",
-  },
-  about: {
-    hint: "The B-side",
   },
   skills: {
     title: "Skills",
@@ -125,15 +122,12 @@ const es: Copy = {
     photoOf: (name: string) => `Foto de ${name}`,
     meta: (projects: number, technologies: number) =>
       `${projects} proyectos · ${technologies} tecnologías`,
-    experience: (years: number) =>
-      `${years} ${years === 1 ? "año" : "años"} de experiencia`,
+    readMore: "Leer más",
+    readLess: "Leer menos",
     playLatest: "Reproducir mi último proyecto",
     pauseCurrent: "Pausar el proyecto actual",
     pause: "Pausar",
     nowPlaying: "Sonando ahora",
-  },
-  about: {
-    hint: "El lado B",
   },
   skills: {
     title: "Skills",

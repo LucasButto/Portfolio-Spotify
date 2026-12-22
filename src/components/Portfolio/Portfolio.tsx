@@ -1,6 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 
-import About from "@/components/About/About";
 import BottomNav from "@/components/BottomNav/BottomNav";
 import Education from "@/components/Education/Education";
 import Experience from "@/components/Experience/Experience";
@@ -95,7 +94,6 @@ const Portfolio = () => {
             <Hero />
 
             <div className="portfolio__sections">
-              <About />
               <Experience />
               <Projects />
               <Skills />

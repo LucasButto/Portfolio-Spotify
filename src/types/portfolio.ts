@@ -2,7 +2,6 @@ import type { Localized } from "./i18n";
 
 export type SectionId =
   | "home"
-  | "about"
   | "skills"
   | "experience"
   | "projects"
@@ -10,7 +9,6 @@ export type SectionId =
 
 export type NavIcon =
   | "home"
-  | "user"
   | "sparkles"
   | "briefcase"
   | "grid"
@@ -37,17 +35,14 @@ export interface Profile {
   name: string;
   role: Localized;
   verified: boolean;
-  /** Circular portrait used by the desktop hero and the player bar. */
+  /** What the hero says about me, one string per paragraph. */
+  bio: Localized<string[]>;
+  /** Small portrait, for the player bar and the owner of the playlist. */
   avatar: string;
-  /** Full-bleed photo behind the mobile hero, Spotify artist-page style. */
+  /** Photo of the hero. */
   banner: string;
   email: string;
   socials: SocialLink[];
-}
-
-export interface AboutInfo {
-  title: Localized;
-  paragraphs: Localized<string[]>;
 }
 
 export interface Skill {
