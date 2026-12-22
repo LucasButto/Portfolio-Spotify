@@ -12,6 +12,10 @@
     display: flex;
   }
 
+  @include m.from(v.$bp-2k) {
+    width: v.$sidebar-width-2k;
+  }
+
   &__panel {
     background-color: var(--sidebar);
     border-radius: v.$radius-lg;
@@ -33,6 +37,10 @@
 
     .lang-switcher {
       margin-left: auto;
+
+      @include m.from(v.$bp-2k) {
+        zoom: 1.2;
+      }
     }
   }
 
@@ -49,6 +57,15 @@
     svg {
       font-size: 1.125rem;
     }
+
+    @include m.from(v.$bp-2k) {
+      width: 40px;
+      height: 40px;
+
+      svg {
+        font-size: 1.375rem;
+      }
+    }
   }
 
   &__brand-name {
@@ -56,6 +73,10 @@
     font-size: 1.125rem;
     font-weight: 800;
     color: var(--foreground);
+
+    @include m.from(v.$bp-2k) {
+      font-size: 1.375rem;
+    }
   }
 
   &__nav {
@@ -93,6 +114,15 @@
       background-color: var(--sidebar-accent);
       color: var(--sidebar-accent-foreground);
     }
+
+    @include m.from(v.$bp-2k) {
+      padding: 12px 14px;
+      font-size: 1.0625rem;
+
+      svg {
+        font-size: 1.625rem;
+      }
+    }
   }
 
   &__library-header {
@@ -106,6 +136,14 @@
 
     svg {
       font-size: 1.25rem;
+    }
+
+    @include m.from(v.$bp-2k) {
+      font-size: 1.0625rem;
+
+      svg {
+        font-size: 1.5rem;
+      }
     }
   }
 
@@ -139,6 +177,11 @@
       flex-shrink: 0;
       border-radius: v.$radius-sm;
       object-fit: cover;
+
+      @include m.from(v.$bp-2k) {
+        width: 54px;
+        height: 54px;
+      }
     }
 
     &--playing {
@@ -160,11 +203,19 @@
     font-size: 0.875rem;
     font-weight: 500;
     color: var(--foreground);
+
+    @include m.from(v.$bp-2k) {
+      font-size: 1.0625rem;
+    }
   }
 
   &__project-type {
     @include m.truncate;
     font-size: 0.75rem;
     color: var(--sidebar-foreground);
+
+    @include m.from(v.$bp-2k) {
+      font-size: 0.9375rem;
+    }
   }
 }
