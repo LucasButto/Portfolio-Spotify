@@ -22,11 +22,18 @@ const Portfolio = () => {
   const [scrolled, setScrolled] = useState(false);
   const scrollRef = useRef<HTMLDivElement>(null);
   const topBarRef = useRef<HTMLElement>(null);
+  // A section picked in the menu stays marked until the user scrolls: on tall
+  // screens the last ones can't reach the top, so the position doesn't tell
+  // which of them it was.
+  const isPickedRef = useRef(false);
 
   const handleNavigate = useCallback((id: SectionId) => {
     const container = scrollRef.current;
     const target = document.getElementById(id);
     if (!container || !target) return;
+
+    isPickedRef.current = true;
+    setActiveId(id);
 
     // The top bar floats over the scroll content (position: absolute) and
     // turns opaque once scrolled, so its real height — not a guessed
@@ -44,34 +51,36 @@ const Portfolio = () => {
     const container = scrollRef.current;
     if (!container) return;
 
-    const onScroll = () => setScrolled(container.scrollTop > 240);
+    const onScroll = () => {
+      const { scrollTop, clientHeight, scrollHeight } = container;
+      setScrolled(scrollTop > 240);
+      if (isPickedRef.current) return;
+
+      // The current section is the last one that got past the middle of the
+      // panel. The cap keeps that line near the top on tall screens, where
+      // several sections fit at once.
+      const line = scrollTop + Math.min(clientHeight / 2, 400);
+      const isAtEnd =
+        scrollTop > 0 && scrollTop + clientHeight >= scrollHeight - 1;
+      const current = [...navItems].reverse().find(({ id }) => {
+        const section = document.getElementById(id);
+        return section && (isAtEnd || section.offsetTop <= line);
+      });
+      if (current) setActiveId(current.id);
+    };
+    const onUserInput = () => {
+      isPickedRef.current = false;
+    };
+
+    const listeners = new AbortController();
+    const options = { passive: true, signal: listeners.signal };
     onScroll();
-    container.addEventListener("scroll", onScroll, { passive: true });
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
-
-        if (visible[0]) setActiveId(visible[0].target.id as SectionId);
-      },
-      {
-        root: container,
-        rootMargin: "-45% 0px -45% 0px",
-        threshold: [0, 0.25, 0.5, 1],
-      },
+    container.addEventListener("scroll", onScroll, options);
+    ["wheel", "touchmove", "pointerdown", "keydown"].forEach((type) =>
+      window.addEventListener(type, onUserInput, options),
     );
 
-    navItems.forEach((item) => {
-      const element = document.getElementById(item.id);
-      if (element) observer.observe(element);
-    });
-
-    return () => {
-      container.removeEventListener("scroll", onScroll);
-      observer.disconnect();
-    };
+    return () => listeners.abort();
   }, []);
 
   return (
