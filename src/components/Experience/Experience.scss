@@ -1,165 +1,418 @@
 @use "@/styles/variables" as v;
 @use "@/styles/mixins" as m;
 
+// Room of the playlist from which the rows turn into a table, and from which
+// that table also fits the technologies.
+$table: 560px;
+$wide: 900px;
+
+$cover: 48px;
+$cover-gap: 14px;
+
+// Registered so the glow can fade from one company's color to the next.
+@property --experience-accent {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #121212;
+}
+
+@mixin table {
+  @container (min-width: #{$table}) {
+    @content;
+  }
+}
+
+@mixin wide {
+  @container (min-width: #{$wide}) {
+    @content;
+  }
+}
+
+@mixin columns {
+  @include table {
+    display: grid;
+    grid-template-columns: 24px minmax(0, 1fr) 156px 110px 24px;
+    align-items: center;
+    gap: 16px;
+    padding: 8px 12px;
+  }
+
+  @include wide {
+    grid-template-columns: 24px minmax(0, 1.1fr) minmax(0, 1fr) 156px 110px 24px;
+  }
+}
+
+// A Spotify playlist with the jobs as its tracks.
 .experience {
+  @include m.glow-tint(--experience-tint, var(--experience-accent));
   scroll-margin-top: 16px;
   padding: 24px 24px;
+  transition: --experience-accent 0.5s v.$ease;
 
   @include m.from(v.$bp-md) {
     padding: 24px 32px;
   }
 
-  &__head {
-    display: none;
-    align-items: center;
-    gap: 16px;
-    margin-top: 24px;
-    padding: 0 12px 8px;
-    border-bottom: 1px solid var(--border);
-    font-size: 0.75rem;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--muted-foreground);
+  // The sidebar makes the viewport a poor guide to the room there is here.
+  &__playlist {
+    container-type: inline-size;
+  }
 
-    @include m.from(v.$bp-md) {
-      display: grid;
-      grid-template-columns: 24px 1.7fr 1fr auto;
+  // Header ------------------------------------------------------------------
+  &__header {
+    display: grid;
+    grid-template-areas: "artwork" "heading" "meta";
+
+    @include table {
+      grid-template:
+        "artwork heading" 1fr
+        "artwork meta" auto / clamp(148px, 19cqi, 208px) minmax(0, 1fr);
+      column-gap: 28px;
     }
   }
 
-  &__head-index {
-    text-align: center;
+  // It glows in the color of the active company, like the front cover does in
+  // Projects.
+  &__artwork {
+    grid-area: artwork;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    justify-self: center;
+    align-self: center;
+    width: 200px;
+    margin-bottom: 18px;
+    overflow: hidden;
+    border-radius: v.$radius-md;
+    box-shadow: 0 0 36px 9px var(--experience-tint);
+
+    @include table {
+      width: 100%;
+      margin-bottom: 0;
+    }
+
+    .company-cover {
+      border-radius: 0;
+    }
   }
 
-  &__head-time {
+  &__heading {
+    grid-area: heading;
+    align-self: end;
+  }
+
+  &__eyebrow {
+    font-size: 0.8125rem;
+    color: var(--foreground);
+  }
+
+  &__title {
+    @include m.display-font;
+    margin: 4px 0 10px;
+    font-size: clamp(2rem, 0.75rem + 6.4cqi, 4.5rem);
+    font-weight: 800;
+    line-height: 1.05;
+    color: var(--foreground);
+  }
+
+  &__meta {
+    grid-area: meta;
     display: flex;
-    justify-content: flex-end;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.8125rem;
+    color: rgba(255, 255, 255, 0.8);
+
+    @include table {
+      font-size: 0.875rem;
+    }
+  }
+
+  &__owner {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: 700;
+    color: var(--foreground);
+
+    img {
+      width: 26px;
+      height: 26px;
+      border-radius: v.$radius-full;
+      object-fit: cover;
+    }
+
+    // On the narrowest phones the rest goes on its own line.
+    &::after {
+      content: "·";
+      font-weight: 400;
+    }
+  }
+
+  // Table -------------------------------------------------------------------
+  &__columns {
+    display: none;
+    margin-top: 28px;
+    border-bottom: 1px solid var(--border);
+    font-size: 0.8125rem;
+    color: var(--muted-foreground);
+
+    @include columns;
 
     svg {
-      font-size: 1rem;
+      justify-self: end;
+      font-size: 1.0625rem;
     }
   }
 
   &__list {
     display: flex;
     flex-direction: column;
-    margin-top: 8px;
+    margin-top: 16px;
+
+    @include table {
+      margin-top: 10px;
+    }
   }
 
   &__row {
-    display: grid;
-    grid-template-columns: 24px 1fr;
-    align-items: start;
-    gap: 16px;
-    padding: 12px;
     border-radius: v.$radius-md;
     transition: background-color 0.2s v.$ease;
 
-    @include m.from(v.$bp-md) {
-      grid-template-columns: 24px 1.7fr 1fr auto;
-    }
-
-    &:hover {
-      background-color: var(--elevated);
-
-      .experience__number {
-        display: none;
+    @include table {
+      &--open {
+        background-color: rgba(255, 255, 255, 0.08);
       }
 
-      .experience__play {
-        display: block;
+      @media (hover: hover) {
+        &:not(&--open):hover {
+          background-color: rgba(255, 255, 255, 0.1);
+        }
       }
     }
+  }
+
+  // Only this part of the row is clickable, so the details can be selected.
+  &__summary {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 0;
+    font-size: 0.875rem;
+    color: var(--muted-foreground);
+
+    @include columns;
   }
 
   &__index {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding-top: 2px;
-    font-size: 0.875rem;
-    color: var(--muted-foreground);
-    font-variant-numeric: tabular-nums;
-  }
-
-  &__play {
     display: none;
-    color: var(--foreground);
+    justify-content: center;
+    font-variant-numeric: tabular-nums;
 
-    &.MuiSvgIcon-root {
-      font-size: 1.25rem;
+    @include table {
+      display: flex;
     }
   }
 
-  &__body {
+  &__number .equalizer {
+    display: flex;
+    height: 14px;
+  }
+
+  &__hover-icon.MuiSvgIcon-root {
+    display: none;
+    font-size: 1.5rem;
+    color: var(--foreground);
+  }
+
+  &__summary:hover {
+    @media (hover: hover) {
+      .experience__number:not(:last-child) {
+        display: none;
+      }
+
+      .experience__hover-icon {
+        display: block;
+      }
+
+      .experience__chevron {
+        color: var(--foreground);
+      }
+    }
+  }
+
+  &__track {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    gap: $cover-gap;
+    min-width: 0;
+
+    .company-cover {
+      width: $cover;
+    }
+  }
+
+  &__names {
     min-width: 0;
   }
 
   &__role {
-    font-weight: 600;
+    font-size: 0.9375rem;
+    font-weight: 500;
     color: var(--foreground);
+    transition: color 0.2s v.$ease;
+
+    @include table {
+      font-size: 1rem;
+    }
+  }
+
+  &__row--current &__role {
+    color: var(--primary-hover);
+  }
+
+  // Its area covers the whole summary, but its name is just the role.
+  &__toggle {
+    @include m.reset-button;
+    text-align: left;
+
+    &::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: v.$radius-md;
+    }
+
+    &:focus-visible {
+      outline: none;
+
+      &::after {
+        @include m.focus-ring;
+      }
+    }
   }
 
   &__company {
-    margin-top: 2px;
-    font-size: 0.875rem;
-    color: var(--muted-foreground);
+    margin-top: 1px;
+    font-size: 0.8125rem;
+  }
+
+  &__when {
+    font-size: 0.75rem;
+
+    // On the narrowest phones it only breaks before the duration.
+    span {
+      white-space: nowrap;
+    }
+
+    @include table {
+      display: none;
+    }
+  }
+
+  &__tech {
+    display: none;
+    line-height: 1.45;
+
+    @include wide {
+      display: block;
+    }
+  }
+
+  &__period,
+  &__duration {
+    display: none;
+
+    @include table {
+      display: block;
+    }
+  }
+
+  &__duration {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  // Turning it puts it over the button's area, so it has to let clicks through.
+  &__chevron.MuiSvgIcon-root {
+    flex-shrink: 0;
+    margin-right: -4px;
+    font-size: 1.375rem;
+    pointer-events: none;
+    transition:
+      transform 0.3s v.$ease,
+      color 0.2s v.$ease;
+
+    @include table {
+      margin-right: 0;
+      font-size: 1.5rem;
+    }
+  }
+
+  &__row--open &__chevron {
+    transform: rotate(180deg);
+  }
+
+  // Details -----------------------------------------------------------------
+  &__detail {
+    display: grid;
+    grid-template-rows: 0fr;
+    visibility: hidden;
+    opacity: 0;
+    transition:
+      grid-template-rows 0.3s v.$ease,
+      opacity 0.2s v.$ease,
+      visibility 0s 0.3s;
+  }
+
+  &__row--open &__detail {
+    grid-template-rows: 1fr;
+    visibility: visible;
+    opacity: 1;
+    transition:
+      grid-template-rows 0.3s v.$ease,
+      opacity 0.3s v.$ease;
+  }
+
+  &__fold {
+    min-height: 0;
+    overflow: hidden;
+
+    // Lined up with the names in the row.
+    @include table {
+      margin-left: calc(12px + 24px + 16px + #{$cover} + #{$cover-gap});
+      padding-right: 12px;
+    }
   }
 
   &__description {
-    margin-top: 10px;
+    max-width: 44rem;
+    padding: 4px 0 14px;
     font-size: 0.875rem;
-    line-height: 1.7;
+    line-height: 1.65;
     color: var(--muted-foreground);
   }
 
   &__tags {
     display: flex;
     flex-wrap: wrap;
-    gap: 8px;
-    margin-top: 12px;
+    gap: 6px;
+    padding-bottom: 14px;
+
+    // The table already has them in their own column.
+    @include wide {
+      display: none;
+    }
   }
 
   &__tag {
-    padding: 2px 10px;
+    padding: 3px 10px;
     border-radius: v.$radius-full;
-    background-color: var(--secondary);
+    background-color: rgba(255, 255, 255, 0.1);
     color: var(--secondary-foreground);
     font-size: 0.75rem;
-  }
-
-  &__period {
-    display: none;
-    padding-top: 2px;
-    font-size: 0.875rem;
-    color: var(--muted-foreground);
-
-    @include m.from(v.$bp-md) {
-      display: block;
-    }
-
-    &--inline {
-      display: block;
-      margin-top: 12px;
-      font-size: 0.75rem;
-
-      @include m.from(v.$bp-md) {
-        display: none;
-      }
-    }
-  }
-
-  &__duration {
-    display: none;
-    padding-top: 2px;
-    text-align: right;
-    font-size: 0.875rem;
-    color: var(--muted-foreground);
-    font-variant-numeric: tabular-nums;
-    white-space: nowrap;
-
-    @include m.from(v.$bp-md) {
-      display: block;
-    }
   }
 }

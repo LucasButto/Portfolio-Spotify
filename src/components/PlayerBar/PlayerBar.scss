@@ -55,25 +55,25 @@
       height: 100%;
       object-fit: cover;
     }
+
+    // The bars would run over the letters of a company's cover, whose name is
+    // right beside it anyway.
+    &:has(.player-bar__equalizer) .company-cover__label {
+      visibility: hidden;
+    }
   }
 
   &__equalizer {
     position: absolute;
     inset: 0;
     display: flex;
-    align-items: flex-end;
     justify-content: center;
-    gap: 3px;
     padding: 10px;
     background-color: rgba(0, 0, 0, 0.4);
-  }
 
-  &__eq-bar {
-    width: 3px;
-    height: 40%;
-    border-radius: v.$radius-full;
-    background-color: var(--primary);
-    animation: equalizer 0.9s ease-in-out infinite;
+    .equalizer {
+      gap: 3px;
+    }
   }
 
   &__info {

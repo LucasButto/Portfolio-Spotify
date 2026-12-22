@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import type { ReactNode } from "react";
-import { shippedProjects } from "@/data";
-import type { Project } from "@/types/portfolio";
+import { experience, shippedProjects } from "@/data";
+import type { ExperienceItem, Project } from "@/types/portfolio";
 import { PlayerContext } from "./playerContext";
 import type { PlayerContextValue } from "./playerContext";
 
@@ -13,7 +13,9 @@ interface PlayerProviderProps {
 }
 
 export const PlayerProvider = ({ children }: PlayerProviderProps) => {
+  // One or the other: playing a job takes the project off, and the reverse.
   const [currentProject, setCurrentProject] = useState<Project | null>(null);
+  const [currentJob, setCurrentJob] = useState<ExperienceItem | null>(null);
   const [detailProject, setDetailProject] = useState<Project | null>(null);
   const [isPlaying, setIsPlaying] = useState(false);
   const [elapsed, setElapsed] = useState(0);
@@ -30,20 +32,35 @@ export const PlayerProvider = ({ children }: PlayerProviderProps) => {
 
   const playProject = useCallback((project: Project) => {
     setCurrentProject(project);
+    setCurrentJob(null);
+    setElapsed(0);
+    setIsPlaying(true);
+  }, []);
+
+  const playJob = useCallback((job: ExperienceItem) => {
+    setCurrentJob(job);
+    setCurrentProject(null);
     setElapsed(0);
     setIsPlaying(true);
   }, []);
 
   const togglePlay = useCallback(() => {
-    if (!currentProject) {
+    if (!currentProject && !currentJob) {
       playProject(shippedProjects[0]);
       return;
     }
     setIsPlaying((value) => !value);
-  }, [currentProject, playProject]);
+  }, [currentProject, currentJob, playProject]);
 
   const step = useCallback(
     (direction: 1 | -1) => {
+      if (currentJob) {
+        const jobs = experience.length;
+        const next = experience.indexOf(currentJob) + direction + jobs;
+        playJob(experience[next % jobs]);
+        return;
+      }
+
       if (!currentProject) {
         playProject(shippedProjects[0]);
         return;
@@ -57,7 +74,7 @@ export const PlayerProvider = ({ children }: PlayerProviderProps) => {
 
       playProject(shippedProjects[nextIndex]);
     },
-    [currentProject, playProject],
+    [currentProject, currentJob, playProject, playJob],
   );
 
   const playNext = useCallback(() => step(1), [step]);
@@ -80,10 +97,12 @@ export const PlayerProvider = ({ children }: PlayerProviderProps) => {
   const value = useMemo<PlayerContextValue>(
     () => ({
       currentProject,
+      currentJob,
       isPlaying,
       elapsed,
       trackLength: TRACK_LENGTH,
       playProject,
+      playJob,
       togglePlay,
       playNext,
       playPrevious,
@@ -93,9 +112,11 @@ export const PlayerProvider = ({ children }: PlayerProviderProps) => {
     }),
     [
       currentProject,
+      currentJob,
       isPlaying,
       elapsed,
       playProject,
+      playJob,
       togglePlay,
       playNext,
       playPrevious,

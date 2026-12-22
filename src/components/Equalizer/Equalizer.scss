@@ -1,0 +1,30 @@
+@use "sass:list";
+@use "@/styles/variables" as v;
+
+// Takes the height of whatever holds it.
+.equalizer {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 100%;
+
+  &__bar {
+    width: 3px;
+    border-radius: v.$radius-full;
+    background-color: var(--primary);
+    animation: equalizer 0.9s ease-in-out infinite;
+
+    @each $height in (55%, 100%, 35%, 75%) {
+      $index: list.index((55%, 100%, 35%, 75%), $height);
+
+      &:nth-child(#{$index}) {
+        height: $height;
+        animation-delay: ($index - 1) * 0.15s;
+      }
+    }
+  }
+
+  &--paused &__bar {
+    animation: none;
+  }
+}

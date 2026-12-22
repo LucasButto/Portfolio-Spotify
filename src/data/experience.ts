@@ -4,6 +4,7 @@ export const experience: ExperienceItem[] = [
   {
     role: { en: "Full Stack Developer", es: "Desarrollador Full Stack" },
     company: "Eklekta",
+    cover: { label: "eklekta.", labelSize: 19, color: "#5b4be0", art: "rings" },
     start: "2026-03",
     end: null,
     description: {
@@ -15,6 +16,7 @@ export const experience: ExperienceItem[] = [
   {
     role: { en: "Full Stack Developer", es: "Desarrollador Full Stack" },
     company: "La Mutual de AMR",
+    cover: { label: "AMR", labelSize: 30, color: "#0b6e8f", art: "stripes" },
     start: "2024-10",
     end: "2026-03",
     description: {
@@ -26,6 +28,12 @@ export const experience: ExperienceItem[] = [
   {
     role: { en: "Frontend Developer", es: "Desarrollador Frontend" },
     company: "La Mutual de AMR",
+    cover: {
+      label: "AMR",
+      labelSize: 30,
+      color: "#0b6e8f",
+      art: "stripes-mirrored",
+    },
     start: "2023-11",
     end: "2024-10",
     description: {
@@ -46,6 +54,7 @@ export const experience: ExperienceItem[] = [
   {
     role: { en: "Software Developer", es: "Desarrollador de Software" },
     company: "NEORIS",
+    cover: { label: "NEORIS", labelSize: 17, color: "#b0305c", art: "fold" },
     start: "2023-10",
     end: "2023-11",
     description: {

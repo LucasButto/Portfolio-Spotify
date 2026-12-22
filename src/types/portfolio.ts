@@ -76,9 +76,22 @@ export interface SkillGroup {
   items: Skill[];
 }
 
+/** Drawing behind the name on a company's cover (see CompanyCover.scss). */
+export type CoverArt = "rings" | "stripes" | "stripes-mirrored" | "fold";
+
+export interface CompanyCoverInfo {
+  /** The company's name, as it's written on the cover. */
+  label: string;
+  /** Size of that name, in hundredths of the cover's width. */
+  labelSize: number;
+  color: string;
+  art: CoverArt;
+}
+
 export interface ExperienceItem {
   role: Localized;
   company: string;
+  cover: CompanyCoverInfo;
   description: Localized;
   /** `YYYY-MM`, used to compute the period label and the track "duration". */
   start: string;

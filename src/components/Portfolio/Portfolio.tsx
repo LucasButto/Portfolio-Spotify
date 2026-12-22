@@ -100,7 +100,7 @@ const Portfolio = () => {
         </div>
       </div>
 
-      <PlayerBar />
+      <PlayerBar onNavigate={handleNavigate} />
       <BottomNav activeId={activeId} onNavigate={handleNavigate} />
       <ProjectModal />
     </div>

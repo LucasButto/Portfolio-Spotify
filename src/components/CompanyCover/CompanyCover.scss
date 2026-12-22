@@ -1,0 +1,71 @@
+@use "@/styles/variables" as v;
+@use "@/styles/mixins" as m;
+
+// Every length is a share of the cover's own width (cqi), so the same drawing
+// works for a thumbnail and for the big one.
+.company-cover {
+  position: relative;
+  display: block;
+  flex-shrink: 0;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: v.$radius-sm;
+  background-color: var(--cover-color);
+  container-type: inline-size;
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+  }
+
+  &--rings::before {
+    background:
+      radial-gradient(circle at 78% 22%, #fff 0 12cqi, transparent 12.5cqi),
+      radial-gradient(
+        circle at 78% 22%,
+        rgba(255, 255, 255, 0.28) 0 27cqi,
+        transparent 27.5cqi
+      ),
+      radial-gradient(
+        circle at 78% 22%,
+        rgba(255, 255, 255, 0.16) 0 44cqi,
+        transparent 44.5cqi
+      );
+  }
+
+  &--stripes::before,
+  &--stripes-mirrored::before {
+    background: repeating-linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.2) 0 5cqi,
+      transparent 5.5cqi 14cqi
+    );
+    mask-image: linear-gradient(200deg, #000 25%, transparent 62%);
+  }
+
+  &--stripes-mirrored::before {
+    background: repeating-linear-gradient(
+      45deg,
+      rgba(255, 255, 255, 0.2) 0 5cqi,
+      transparent 5.5cqi 14cqi
+    );
+  }
+
+  &--fold::before {
+    background-color: rgba(255, 255, 255, 0.22);
+    clip-path: polygon(50% 12%, 88% 12%, 50% 50%, 12% 50%);
+  }
+
+  &__label {
+    @include m.display-font;
+    position: absolute;
+    bottom: 7cqi;
+    left: 9cqi;
+    font-size: var(--cover-label-size);
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -0.05em;
+    color: #fff;
+  }
+}
